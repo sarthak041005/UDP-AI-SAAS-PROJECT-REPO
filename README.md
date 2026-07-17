@@ -1,4 +1,4 @@
-# [Your Full Name] | [Your Batch] | [Your Student ID] | UDP_AI_SAAS
+# [Sarthak Pareek] | [AI-SAAS BATCH] | [Your Student ID] | UDP_AI_SAAS
 
 ## Project Overview
 This is the official UDP repository for forking and creating your minor project for evaluation.
