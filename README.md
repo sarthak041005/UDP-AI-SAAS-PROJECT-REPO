@@ -1,4 +1,4 @@
-# Sarthak Pareek | AI-SAAS BATCH | Sarthak Pareek-AI-SASS | UDP_AI_SAAS
+# Sarthak Pareek | AI-SAAS BATCH | Sarthak Pareek-AI-SAAS-0703 | UDP_AI_SAAS
 
 ## Project Overview
 This is the official UDP repository for forking and creating your minor project for evaluation.

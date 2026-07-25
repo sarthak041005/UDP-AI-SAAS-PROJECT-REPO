@@ -1,29 +1,32 @@
-from transformers import pipeline
-
-from app.rag.prompts.prompt import PROMPT_TEMPLATE
-
-
 class QAChain:
 
-    def __init__(self):
+    def __init__(self, llm, retriever):
+        self.llm = llm
+        self.retriever = retriever
 
-        self.llm = pipeline(
-            "text2text-generation",
-            model="google/flan-t5-base"
+    def ask(self, question):
+
+        docs = self.retriever.invoke(question)
+
+        context = "\n\n".join(
+            doc.page_content for doc in docs
         )
 
-    def answer(self, question, docs):
+        prompt = f"""
+You are an AI assistant.
 
-        context = "\n".join([doc.page_content for doc in docs])
+Answer the question ONLY using the context below.
 
-        prompt = PROMPT_TEMPLATE.format(
-            context=context,
-            question=question
-        )
+Context:
+{context}
 
-        response = self.llm(
-            prompt,
-            max_new_tokens=200
-        )
+Question:
+{question}
 
-        return response[0]["generated_text"]
+If the answer is not present in the context, say:
+"I couldn't find that information in the uploaded document."
+"""
+
+        response = self.llm.invoke(prompt)
+
+        return response.content
